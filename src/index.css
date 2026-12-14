@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+:root {
+  --clay-cream: #FFF6E9;
+  --clay-ink: #2B2135;
+  --clay-ink-muted: rgba(43, 33, 53, 0.68);
+  --clay-green: #0E7C5B;
+  --clay-mint: #B9F0D6;
+  --clay-coral: #FF6B4A;
+  --clay-coral-soft: #FF9E8A;
+  --clay-butter: #FFD166;
+  --clay-sky: #8ED8FF;
+  --clay-lilac: #C9B8FF;
+  --clay-peach: #FFB59E;
+  --clay-white: #FFFFFF;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--clay-cream);
+    color: var(--clay-ink);
+    font-family:
+      "Noto Sans Bengali",
+      "Hind Siliguri",
+      "Kohinoor Bangla",
+      "Bangla MN",
+      "SolaimanLipi",
+      "Vrinda",
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--clay-butter);
+    color: var(--clay-ink);
+  }
+}
+
+/* Faint original Adda Clay pattern: outlined speech bubbles, tiny stars, and 3-dot typing clusters */
+.adda-pattern-bg {
+  background-color: var(--clay-cream);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%232B2135' stroke-opacity='0.08' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M28 24h34a10 10 0 0 1 10 10v14a10 10 0 0 1-10 10H41l-9 7 2-7h-6a10 10 0 0 1-10-10V34a10 10 0 0 1 10-10z'/%3E%3Cpath d='M126 112h26a9 9 0 0 1 9 9v11a9 9 0 0 1-9 9h-5l3 7-9-7h-15a9 9 0 0 1-9-9v-11a9 9 0 0 1 9-9z'/%3E%3Cpath d='M138 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z'/%3E%3Cpath d='M42 134l2.5 5.5 5.5 2.5-5.5 2.5-2.5 5.5-2.5-5.5-5.5-2.5 5.5-2.5z'/%3E%3C/g%3E%3Cg fill='%232B2135' fill-opacity='0.09'%3E%3Ccircle cx='35' cy='41' r='2.1'/%3E%3Ccircle cx='44' cy='41' r='2.1'/%3E%3Ccircle cx='53' cy='41' r='2.1'/%3E%3Ccircle cx='96' cy='86' r='2.2'/%3E%3Ccircle cx='105' cy='86' r='2.2'/%3E%3Ccircle cx='114' cy='86' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Speech-bubble asymmetric corners */
+.clay-bubble-left {
+  border-radius: 28px 28px 28px 10px;
+}
+
+.clay-bubble-right {
+  border-radius: 28px 28px 10px 28px;
+}
+
+/* Tactile hard shadows & outlines */
+.clay-panel {
+  border: 3px solid var(--clay-ink);
+  box-shadow: 6px 6px 0 var(--clay-ink);
+}
+
+.clay-button {
+  border: 3px solid var(--clay-ink);
+  box-shadow: 4px 4px 0 var(--clay-ink);
+  transition:
+    transform 130ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 130ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 130ms ease;
+}
+
+.clay-button:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--clay-ink);
+}
+
+.clay-button:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--clay-ink);
+}
+
+.clay-chip {
+  border: 2px solid var(--clay-ink);
+  box-shadow: 3px 3px 0 var(--clay-ink);
+}
+
+/* Two-layer physical card stack shadow */
+.clay-award-card {
+  border: 3.5px solid var(--clay-ink);
+  border-radius: 28px 28px 28px 10px;
+  box-shadow:
+    5px 5px 0 var(--card-layer-color, var(--clay-coral)),
+    9px 9px 0 var(--clay-ink);
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Tape strip */
+.clay-tape {
+  border: 2px solid var(--clay-ink);
+  box-shadow: 2px 2px 0 rgba(43, 33, 53, 0.25);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes addaFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes addaDotBounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0px);
+  }
+  40% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes addaPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-adda-float {
+  animation: addaFloat 3.4s ease-in-out infinite;
+}
+
+.animate-adda-pop {
+  animation: addaPopIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.adda-typing-dot {
+  animation: addaDotBounce 1.15s ease-in-out infinite;
+}
+
+.adda-typing-dot-fast {
+  animation: addaDotBounce 0.55s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-adda-float,
+  .adda-typing-dot,
+  .adda-typing-dot-fast {
+    animation: none !important;
+  }
+
+  .animate-adda-pop {
+    animation: none !important;
+  }
+
+  .clay-button,
+  .clay-award-card {
+    transition: none !important;
+  }
+
+  .clay-button:hover:not(:disabled),
+  .clay-button:active:not(:disabled) {
+    transform: none;
+  }
+}

@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build & Test Outputs
+dist/
+.test-dist/
+
+# Environment Variables
+.env
+.env.*
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
